@@ -87,11 +87,18 @@ loginctl enable-linger "$USER"   # keep it running when you're logged out
 
 ## Idea: usage bars on a Stream Deck
 
-Home Assistant's **Threshold** helper turns a usage sensor into on/off steps,
-for example five helpers on `sensor.claude_usage_session_usage` with a lower
-limit of 100, 80, 60, 40 and 20. Each is on while usage is below its step.
-Show them as five keys with a lit and an unlit image and you get a bar that
-goes dark as you use up the session.
+![Stream Deck page: session and weekly usage as rows of lit keys](docs/stream-deck.png)
+
+The top row shows the usage and reset times straight from the sensors. The two
+rows below are bars: each key is 20 %, lit keys are what you have left, and
+they go dark from the right as you use the session or the week.
+
+Each bar key is a Home Assistant **Threshold** helper on a usage sensor, with
+only a lower limit set: 99.9, 79.9, 59.9, 39.9 and 19.9. A helper is on while
+usage is at or below its limit, so a key goes dark as soon as usage reaches
+100, 80, 60, 40 or 20 %. (The threshold helper counts the limit itself as
+below, which is why the limits sit just under the round numbers.) Show each
+helper as a key with a lit image for on and an unlit image for off.
 
 ## Please be gentle with the endpoint
 

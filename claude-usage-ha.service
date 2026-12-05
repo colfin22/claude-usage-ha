@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish Claude Code plan usage to Home Assistant over MQTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=%h/.config/claude-usage-ha/env
+WorkingDirectory=%h/claude-usage-ha
+ExecStart=%h/claude-usage-ha/.venv/bin/python %h/claude-usage-ha/claude_usage_ha.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
